@@ -484,7 +484,7 @@ const Menu = () => {
             <div className="p-8">
               <div className="flex justify-between items-start mb-2">
                 <h3 className="font-headline text-3xl text-primary">{t("menu.dish1Name")}</h3>
-                <span className="font-headline text-xl text-tertiary">20 €</span>
+                <span className="font-headline text-xl text-tertiary">14 €</span>
               </div>
               <p className="text-on-surface-variant leading-relaxed">{t("menu.dish1Desc")}</p>
             </div>
@@ -505,7 +505,7 @@ const Menu = () => {
               <div className="w-2/3 p-6 flex flex-col justify-center">
                 <h4 className="font-headline text-xl mb-2">{t("menu.dish2Name")}</h4>
                 <p className="text-sm text-on-surface-variant">{t("menu.dish2Desc")}</p>
-                <span className="mt-4 font-headline text-tertiary">21 €</span>
+                <span className="mt-4 font-headline text-tertiary">15 €</span>
               </div>
             </Reveal>
 
@@ -522,7 +522,7 @@ const Menu = () => {
               <div className="w-2/3 p-6 flex flex-col justify-center text-right">
                 <h4 className="font-headline text-xl mb-2">{t("menu.dish3Name")}</h4>
                 <p className="text-sm text-on-surface-variant">{t("menu.dish3Desc")}</p>
-                <span className="mt-4 font-headline text-tertiary">19 €</span>
+                <span className="mt-4 font-headline text-tertiary">14 €</span>
               </div>
             </Reveal>
           </div>

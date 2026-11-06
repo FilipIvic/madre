@@ -1,8 +1,8 @@
 {
-  "updated": "2026-10-28",
+  "updated": "2026-11-06",
   "menus": [
     {
-      "price": 26,
+      "price": 21,
       "starter": {
         "hr": { "name": "Juha od mrkve", "desc": "mrkva • ružmarin • sjemenke suncokreta" },
         "en": { "name": "Carrot soup", "desc": "carrot • rosemary • sunflower seeds" }
@@ -17,7 +17,7 @@
       }
     },
     {
-      "price": 26,
+      "price": 21,
       "starter": {
         "hr": { "name": "Arancin Burrata", "desc": "burrata • šalša • majoneza od bosiljka • panko • pecorino romano" },
         "en": { "name": "Burrata arancino", "desc": "burrata • tomato sauce • basil mayonnaise • panko • pecorino romano" }
