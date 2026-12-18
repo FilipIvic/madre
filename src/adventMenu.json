@@ -1,0 +1,84 @@
+{
+  "pricesSince": "2026-11-27",
+  "food": [
+    {
+      "image": "pulled-pork-kuglice",
+      "price": 7,
+      "anchorPrice": 7,
+      "hr": { "name": "Pulled pork kuglice", "desc": "trgana svinjetina • BBQ mayo • ukiseljeni luk • panko" },
+      "en": { "name": "Pulled pork balls", "desc": "pulled pork • BBQ mayo • pickled onion • panko" }
+    },
+    {
+      "image": "lazanja-bites",
+      "price": 8,
+      "anchorPrice": 8,
+      "hr": { "name": "Lazanja bites", "desc": "pohana lazanja • pecorino krema" },
+      "en": { "name": "Lasagne bites", "desc": "breaded fried lasagne • pecorino cream" }
+    },
+    {
+      "image": "strukli-sir",
+      "price": 9,
+      "anchorPrice": 9,
+      "hr": { "name": "Štrukli sa sirom", "desc": "domaće vučeno tijesto • svježi sir • vrhnje" },
+      "en": { "name": "Štrukli with cheese", "desc": "homemade hand-stretched dough • fresh cheese • cream" }
+    },
+    {
+      "image": "njoki-buncek",
+      "price": 9,
+      "anchorPrice": 9,
+      "hr": { "name": "Njoki buncek", "desc": "domaći njoki • trgani buncek • umak od piva • krema od hrena • prženi luk" },
+      "en": { "name": "Ham hock gnocchi", "desc": "homemade gnocchi • pulled ham hock • beer sauce • horseradish cream • fried onion" }
+    },
+    {
+      "image": "krpice-kobaja-tartuf",
+      "price": 9,
+      "anchorPrice": 9,
+      "hr": { "name": "Krpice sa kobajom i tartufom", "desc": "domaća manistra • bolonjez od kobasice • tartufata • pecorino" },
+      "en": { "name": "Krpice with sausage and truffle", "desc": "homemade pasta squares • sausage bolognese • truffle paste • pecorino" }
+    },
+    {
+      "image": "kobaja-madre",
+      "price": 8,
+      "anchorPrice": 8,
+      "hr": { "name": "Domaća kobaja MADRE", "desc": "mliječno pecivo • majoneza od pancete i senfa • cheddar sir • prženi luk" },
+      "en": { "name": "Homemade sausage MADRE", "desc": "milk bun • pancetta and mustard mayonnaise • cheddar • fried onion" }
+    },
+    {
+      "image": "kobaja-padre",
+      "price": 8,
+      "anchorPrice": 8,
+      "hr": { "name": "Domaća kobaja PADRE", "desc": "mliječno pecivo • sriracha mayo • BBQ umak • cheddar sir • ukiseljena kapula • prženi luk" },
+      "en": { "name": "Homemade sausage PADRE", "desc": "milk bun • sriracha mayo • BBQ sauce • cheddar • pickled onion • fried onion" }
+    },
+    {
+      "image": "panuozzo-pasticada",
+      "price": 8,
+      "anchorPrice": 8,
+      "hr": { "name": "Panuozzo „Pašticada”", "desc": "pizza tijesto • trgana junetina • umak pašticade • cheddar sir • svježi kupus" },
+      "en": { "name": "Panuozzo “Pašticada”", "desc": "pizza dough • pulled beef • pašticada sauce • cheddar • fresh cabbage" }
+    }
+  ],
+  "sweet": [
+    {
+      "image": "fritule",
+      "price": 4,
+      "anchorPrice": 4,
+      "hr": { "name": "Fritule šećer/čokolada", "desc": "" },
+      "en": { "name": "Fritule with sugar or chocolate", "desc": "" }
+    },
+    {
+      "image": "snickers-fritule",
+      "price": 6,
+      "anchorPrice": 6,
+      "hr": { "name": "Snickers fritule", "desc": "karamela • čokolada • crumble od kikirikija" },
+      "en": { "name": "Snickers fritule", "desc": "caramel • chocolate • peanut crumble" }
+    },
+    {
+      "image": "knedle-sljive",
+      "price": 7,
+      "anchorPrice": 7,
+      "hr": { "name": "Bakine knedle sa šljivama", "desc": "šljiva • džem od šljiva • panko mrvice" },
+      "en": { "name": "Grandma's plum dumplings", "desc": "plum • plum jam • panko breadcrumbs" }
+    }
+  ]
+}

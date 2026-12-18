@@ -82,15 +82,28 @@ Croatian is the default; the HR/EN switch in the navbar remembers the choice. Te
 
 ---
 
-## Daily specials
+## Advent menu
 
-The lunch menus under "Vrime je za ručak" come from `src/dailySpecials.json`. Each entry in
-`menus` is one set menu (Meni 1, Meni 2, …) with its price and a `starter`, `main` and `dessert`;
-`extras` are the drinks under "Za gušt!". Every dish has Croatian and English text. To change the
-menu, edit that file on GitHub (open it, click the pencil, commit) and set `"updated"` to today's
-date; Netlify redeploys on the commit and the page shows the date next to the menus. The build
-also copies the menus into the structured data in `index.html` (for Google), so there is nothing
-else to update.
+"Advent u Madre" comes from `src/adventMenu.json`: `food` and `sweet`, each dish with Croatian and
+English text, a price and the name of its photo in `public/images/advent/`. The build also copies
+the dishes into the structured data in `index.html` (for Google). To change a dish or a price, edit
+that file on GitHub (open it, click the pencil, commit); Netlify redeploys on the commit.
+
+When Advent is over, remove `<Advent />` from `Menu` in `src/App.tsx` and the "Advent u Madre"
+section from `index.html`.
+
+During Advent the featured dishes are Njoki tartuf, Njoki pašticada and Manistra i šalša. The regular
+second and third ones, Linguine buča i panceta and Ravioli ricotta i pesto pistacio, are in commit
+`fbf4946` (`src/App.tsx`, `src/locales/`, `index.html`); their photos are still in `public/images/`.
+
+## Anchor prices (sidrene cijene)
+
+Croatian law (NN 101/2026 and 110/2026) requires every price to show an anchor price next to it,
+even when it's the same: the price on 10. 09. 2026., or, for a dish introduced later, the first
+price it was sold at with that date. The Advent dishes have theirs in `anchorPrice`, dated by
+`pricesSince`; change `price` when a price changes, never `anchorPrice`. The three featured dishes
+have theirs in `src/App.tsx`. `null` means unknown: the page then shows "[SIDRENA]", so fill it in
+before deploying.
 
 ## Reservations
 
@@ -138,7 +151,7 @@ ahead people can book — live in one file: `netlify/lib/config.ts`.
 │   ├── PrivacyPolicy.tsx
 │   ├── TermsOfService.tsx
 │   ├── Reveal.tsx       # Scroll-in fade used by the sections
-│   ├── dailySpecials.json   # ← the daily menu, editable on GitHub
+│   ├── adventMenu.json      # ← the Advent menu, editable on GitHub
 │   ├── i18n.ts          # useTranslation hook (HR/EN)
 │   ├── locales/         # hr.ts, en.ts — all site text
 │   ├── main.tsx         # App entry point & routing

@@ -15,6 +15,13 @@
   --color-on-surface-variant: #56423d;
   --color-tertiary: #7b542b;
   --color-card: #ffffff;
+  /* Sidrena cijena (anchor price) and its diamond, from the Madre design system. */
+  --color-anchor: #557262;
+  --color-anchor-mark: #99a798;
+  /* The printed Advent menu: olive background, red and green card edges. */
+  --color-advent: #3d3f1c;
+  --color-advent-red: #7d1a20;
+  --color-advent-green: #1f6b3f;
   /* Wolt's brand blue, only for their logo. */
   --color-wolt: #00c2e8;
 
@@ -51,6 +58,8 @@
   --color-on-surface-variant: #cbbab0;
   --color-tertiary: #d9a877;
   --color-card: #231c17;
+  --color-anchor: #b3b89d;
+  --color-anchor-mark: #7d8a7c;
 }
 
 @layer base {
