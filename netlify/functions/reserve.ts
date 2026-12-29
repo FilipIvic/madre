@@ -8,9 +8,10 @@
 import { createReservation, listDayEvents } from "../lib/calendar.js";
 import { APP_TAG, DURATION_MINUTES, isStaffEmail, missingEnv } from "../lib/config.js";
 import { sendGuestConfirmation, sendOwnerNotification } from "../lib/email.js";
+import { openingHours } from "../lib/hours.js";
 import { json } from "../lib/http.js";
 import { cancelUrl, siteUrl } from "../lib/links.js";
-import { isTooLate, remainingSeats } from "../lib/rules.js";
+import { isTooLate, remainingSeats, slotsFor } from "../lib/rules.js";
 import { addMinutes } from "../lib/time.js";
 import { validate } from "../lib/validate.js";
 
@@ -41,7 +42,8 @@ export default async (req: Request): Promise<Response> => {
   const isStaff = isStaffEmail(r.email);
 
   try {
-    const events = await listDayEvents(r.date);
+    const [events, hours] = await Promise.all([listDayEvents(r.date), openingHours(r.date)]);
+    if (!slotsFor(hours).includes(r.time)) return json({ code: "INVALID_TIME" }, 400);
 
     // Same person, same day — almost always a double-tap on the button.
     const duplicate = !isStaff && events.some(

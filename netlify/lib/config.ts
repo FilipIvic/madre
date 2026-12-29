@@ -3,7 +3,11 @@
  * restaurant changes — opening hours, capacity, how long a table is held.
  */
 
-/** Opening hours per weekday. 0 = Sunday, 1 = Monday, ... 6 = Saturday. */
+/**
+ * Opening hours per weekday. 0 = Sunday, 1 = Monday, ... 6 = Saturday.
+ * Once the Google Business Profile is connected (see hours.ts) these are only
+ * the fallback for when Google can't be reached.
+ */
 export const OPENING_HOURS: Record<number, { open: string; close: string } | null> = {
   0: { open: "13:00", close: "21:00" }, // nedjelja
   1: null,                              // ponedjeljak — zatvoreno

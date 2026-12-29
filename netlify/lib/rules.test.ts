@@ -1,6 +1,7 @@
 import { zagrebToUtc, zagrebDateTime, weekdayOf, addMinutes, nextDay, daysBetween, formatDateHr } from "./time.js";
 import { cancelToken, isValidCancelToken, icsFile, googleCalendarUrl, cancelUrl } from "./links.js";
-import { slotsForDate, remainingSeats, availability, isTooLate } from "./rules.js";
+import { defaultHours, hoursFromGoogle, openingHours, type BusinessHours } from "./hours.js";
+import { slotsFor, remainingSeats, availability, isTooLate } from "./rules.js";
 import type { CalendarEvent } from "./calendar.js";
 
 let failed = 0;
@@ -28,11 +29,52 @@ eq("daysBetween across DST", daysBetween("2026-10-24", "2026-10-26"), 2);
 eq("formatDateHr", formatDateHr("2026-09-20"), "20.09.2026.");
 
 // --- slots -----------------------------------------------------------------
-const wed = slotsForDate("2026-09-16");
+const wed = slotsFor(defaultHours("2026-09-16"));
 eq("first slot", wed[0], "13:00");
 eq("last slot (close 21:00 - 60min)", wed[wed.length - 1], "20:00");
 eq("slot count", wed.length, 15);
-eq("Monday closed", slotsForDate("2026-09-14"), []);
+eq("Monday closed", slotsFor(defaultHours("2026-09-14")), []);
+
+// --- hours from the Google Business Profile --------------------------------
+const google: BusinessHours = {
+  regularHours: {
+    periods: [
+      { openDay: "WEDNESDAY", openTime: { hours: 18 }, closeDay: "WEDNESDAY", closeTime: { hours: 22, minutes: 30 } },
+      { openDay: "WEDNESDAY", openTime: { hours: 12 }, closeDay: "WEDNESDAY", closeTime: { hours: 15 } },
+      { openDay: "THURSDAY", openTime: { hours: 13 }, closeDay: "THURSDAY", closeTime: { hours: 21 } },
+      { openDay: "FRIDAY", openTime: { hours: 13 }, closeDay: "SATURDAY", closeTime: { hours: 1 } },
+    ],
+  },
+  specialHours: {
+    specialHourPeriods: [
+      { startDate: { year: 2026, month: 12, day: 31 }, openTime: { hours: 13 }, closeTime: { hours: 18 } },
+      { startDate: { year: 2027, month: 1, day: 1 }, closed: true },
+    ],
+  },
+};
+eq("google split shift, in order", hoursFromGoogle("2026-09-16", google), [{ open: "12:00", close: "15:00" }, { open: "18:00", close: "22:30" }]);
+eq("google day without hours is closed", hoursFromGoogle("2026-09-14", google), []);
+eq("google special hours win", slotsFor(hoursFromGoogle("2026-12-31", google)).at(-1), "17:00");
+eq("google special closed day", hoursFromGoogle("2027-01-01", google), []);
+eq("google past midnight stops at 24:00", slotsFor(hoursFromGoogle("2026-09-18", google)).at(-1), "23:00");
+
+// Not connected, then connected with Google failing, then working.
+const businessEnv = ["LOCATION", "CLIENT_ID", "CLIENT_SECRET", "REFRESH_TOKEN"].map((n) => `GOOGLE_BUSINESS_${n}`);
+for (const n of businessEnv) delete process.env[n];
+eq("not connected -> config hours", await openingHours("2026-12-31"), [{ open: "13:00", close: "21:00" }]);
+for (const n of businessEnv) process.env[n] = "test";
+const realFetch = globalThis.fetch;
+const realError = console.error;
+const { OAuth2Client } = await import("google-auth-library");
+OAuth2Client.prototype.getAccessToken = async () => ({ token: "test" });
+console.error = () => {};
+globalThis.fetch = async () => new Response("down", { status: 500 });
+eq("google down -> config hours", await openingHours("2026-12-31"), [{ open: "13:00", close: "21:00" }]);
+globalThis.fetch = async () => new Response(JSON.stringify(google));
+eq("google up -> google hours", await openingHours("2026-12-31"), [{ open: "13:00", close: "18:00" }]);
+globalThis.fetch = realFetch;
+console.error = realError;
+for (const n of businessEnv) delete process.env[n];
 
 // --- capacity --------------------------------------------------------------
 const booking = (time: string, endTime: string, guests: number): CalendarEvent => ({
@@ -118,7 +160,7 @@ eq("19:00 too late at 18:10 (<60min)", isTooLate("2026-09-16", "19:00", now), tr
 eq("19:30 still bookable at 18:10", isTooLate("2026-09-16", "19:30", now), false);
 eq("past slot is too late", isTooLate("2026-09-16", "12:00", now), true);
 
-const slots = availability("2026-09-16", [booking("19:30", "21:00", 6)], now);
+const slots = availability("2026-09-16", defaultHours("2026-09-16"), [booking("19:30", "21:00", 6)], now);
 eq("availability hides past slots", slots[0].time, "19:30");
 eq("availability marks taken slot", slots[0].remaining, 0);
 eq("availability keeps next slot open", slots[1].remaining, 12);

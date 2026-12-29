@@ -10,26 +10,23 @@ import {
   DURATION_MINUTES,
   MAX_PARTY_SIZE,
   MIN_LEAD_MINUTES,
-  OPENING_HOURS,
   SLOT_FULL_AT_GUESTS,
   SLOT_MINUTES,
 } from "./config.js";
-import { addMinutes, toMinutes, weekdayOf, zagrebToUtc } from "./time.js";
+import type { Period } from "./hours.js";
+import { addMinutes, toMinutes, zagrebToUtc } from "./time.js";
 
 export type Slot = { time: string; remaining: number };
 
-/** Every bookable start time for a date, ignoring who has already booked. */
-export function slotsForDate(dateStr: string): string[] {
-  const hours = OPENING_HOURS[weekdayOf(dateStr)];
-  if (!hours) return [];
-
-  const first = toMinutes(hours.open);
-  // The last table must finish by closing time.
-  const last = toMinutes(hours.close) - DURATION_MINUTES;
-
+/** Every bookable start time within a day's opening hours, ignoring who has already booked. */
+export function slotsFor(hours: Period[]): string[] {
   const times: string[] = [];
-  for (let m = first; m <= last; m += SLOT_MINUTES) {
-    times.push(addMinutes("00:00", m));
+  for (const { open, close } of hours) {
+    // The last table must finish by closing time.
+    const last = toMinutes(close) - DURATION_MINUTES;
+    for (let m = toMinutes(open); m <= last; m += SLOT_MINUTES) {
+      times.push(addMinutes("00:00", m));
+    }
   }
   return times;
 }
@@ -103,8 +100,8 @@ export function isTooLate(dateStr: string, time: string, now: Date): boolean {
 }
 
 /** The full picture for one day, ready to hand to the frontend. */
-export function availability(dateStr: string, events: CalendarEvent[], now: Date): Slot[] {
-  return slotsForDate(dateStr)
+export function availability(dateStr: string, hours: Period[], events: CalendarEvent[], now: Date): Slot[] {
+  return slotsFor(hours)
     .filter((time) => !isTooLate(dateStr, time, now))
     .map((time) => ({ time, remaining: remainingSeats(dateStr, time, events) }));
 }

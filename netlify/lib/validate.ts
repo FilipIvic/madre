@@ -4,7 +4,6 @@
  */
 
 import { MAX_DAYS_AHEAD, MAX_PARTY_SIZE, isStaffEmail } from "./config.js";
-import { slotsForDate } from "./rules.js";
 import { daysBetween, zagrebToday } from "./time.js";
 
 export type ReservationInput = {
@@ -48,9 +47,8 @@ export function validate(body: unknown): ValidationResult {
   if (offset > MAX_DAYS_AHEAD) return { ok: false, code: "DATE_TOO_FAR" };
 
   const time = str(b.time);
-  if (!TIME_RE.test(time) || !slotsForDate(date).includes(time)) {
-    return { ok: false, code: "INVALID_TIME" };
-  }
+  // Whether the restaurant is open then is checked in reserve.ts.
+  if (!TIME_RE.test(time)) return { ok: false, code: "INVALID_TIME" };
 
   const guests = Number(b.guests);
   if (!Number.isInteger(guests) || guests < 1) return { ok: false, code: "INVALID_GUESTS" };

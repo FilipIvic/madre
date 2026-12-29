@@ -113,7 +113,10 @@ Functions next to the site.
 
 **Setup is documented in [SETUP-REZERVACIJE.md](./SETUP-REZERVACIJE.md).**
 
-All business rules — opening hours, capacity, how long a table is held, how far
+Opening hours, including special holiday hours, come from the Google Business
+Profile once it is connected; until then `OPENING_HOURS` in the config applies.
+
+All other business rules — capacity, how long a table is held, how far
 ahead people can book — live in one file: `netlify/lib/config.ts`.
 
 | Endpoint | Purpose |
@@ -134,6 +137,7 @@ ahead people can book — live in one file: `netlify/lib/config.ts`.
 │   └── lib/
 │       ├── config.ts         # ← opening hours, capacity, all business rules
 │       ├── calendar.ts       # Google Calendar client (service account)
+│       ├── hours.ts          # Opening hours from Google Business Profile
 │       ├── rules.ts          # Slot generation & capacity math
 │       ├── time.ts           # Europe/Zagreb ↔ UTC conversion
 │       ├── validate.ts       # Request validation

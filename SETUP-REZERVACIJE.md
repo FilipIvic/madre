@@ -90,7 +90,23 @@ Hitting **Reply** on a new-booking alert writes straight to the guest. The app p
 
 ---
 
-## 7. Running it locally
+## 7. Opening hours from Google (optional)
+
+Once connected, the hours on the restaurant's Google Business Profile, including **special hours** for holidays, decide which times can be booked. Changes show up within about 5 minutes. Until then, and whenever Google can't be reached, `OPENING_HOURS` in `netlify/lib/config.ts` applies. `ZATVORENO` events keep working either way.
+
+1. **Ask Google for access.** With the account that owns or manages the profile, follow [the prerequisites](https://developers.google.com/my-business/content/prereqs): choose **Application for Basic API Access** and enter the Cloud project number, `819322785399`. The profile must be verified and active for 60+ days. Google reviews requests within 14 days; you're approved when the API quota shows 300 QPM instead of 0.
+2. **Enable the APIs** in the same project: *My Business Account Management API* and *My Business Business Information API*.
+3. **Set up the consent screen** in the Cloud Console (user type External) and **publish it to production**. In testing mode the token from step 5 expires after 7 days.
+4. **Create an OAuth client ID**, type **Web application**, with redirect URI `https://developers.google.com/oauthplayground`. This gives you the client ID and secret.
+5. **Get the refresh token** in the [OAuth Playground](https://developers.google.com/oauthplayground): gear icon → **Use your own OAuth credentials** → paste both. Enter the scope `https://www.googleapis.com/auth/business.manage` → **Authorize APIs** → sign in as the profile's owner or manager → **Exchange authorization code for tokens**.
+6. **Find the location** in the Playground's step 3: send a GET to `https://mybusinessbusinessinformation.googleapis.com/v1/accounts/-/locations?readMask=name,title` and copy the `name` (`locations/123…`).
+7. **Add to Netlify** and redeploy: `GOOGLE_BUSINESS_CLIENT_ID`, `GOOGLE_BUSINESS_CLIENT_SECRET`, `GOOGLE_BUSINESS_REFRESH_TOKEN`, `GOOGLE_BUSINESS_LOCATION`.
+
+If it stops following Google, look for `Opening hours from Google failed` in the function log. The hours printed on the website (contact section, reservation window, `index.html`) are still separate text.
+
+---
+
+## 8. Running it locally
 
 ```bash
 npm install
@@ -116,7 +132,9 @@ npm test                 # slot, capacity and timezone logic (no network, no sec
 
 **What the guest gets.** The confirmation email has an **Add to Google Calendar** button, a `rezervacija.ics` attachment for Apple/Outlook, and a **Cancel reservation** link. Cancelling asks for one more click on the page, then deletes the event from the calendar and emails the restaurant `Otkazano: …`. Links only work for bookings made on the website, and stop working once the booking time has passed. The form also remembers the guest's name, phone and email in their own browser for next time.
 
-**Changing hours, capacity or how long a table is held.** All of it is in `netlify/lib/config.ts` — plain values with comments. Edit, commit, push; Netlify redeploys.
+**Changing hours.** On the Google Business Profile if it is connected (step 7), otherwise in `netlify/lib/config.ts`.
+
+**Changing capacity or how long a table is held.** All of it is in `netlify/lib/config.ts` — plain values with comments. Edit, commit, push; Netlify redeploys.
 
 ---
 

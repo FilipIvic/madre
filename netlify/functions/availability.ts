@@ -6,6 +6,7 @@
 
 import { listDayEvents } from "../lib/calendar.js";
 import { MAX_DAYS_AHEAD, MAX_PARTY_SIZE, missingEnv } from "../lib/config.js";
+import { openingHours } from "../lib/hours.js";
 import { json } from "../lib/http.js";
 import { availability } from "../lib/rules.js";
 import { daysBetween, zagrebToday } from "../lib/time.js";
@@ -28,8 +29,8 @@ export default async (req: Request): Promise<Response> => {
   }
 
   try {
-    const events = await listDayEvents(date);
-    const slots = availability(date, events, new Date());
+    const [events, hours] = await Promise.all([listDayEvents(date), openingHours(date)]);
+    const slots = availability(date, hours, events, new Date());
 
     return json({
       date,
